@@ -41,7 +41,8 @@ const config_umd_full = {
   plugins: [
     {
       banner () {
-        return `/*! ${pkg.name} ${pkg.version} https://github.com/${pkg.repository} @license ${pkg.license} */`
+        const url = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '')
+        return `/*! ${pkg.name} ${pkg.version} ${url} @license ${pkg.license} */`
       }
     }
   ]
