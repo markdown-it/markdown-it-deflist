@@ -1,24 +1,17 @@
 import neostandard from 'neostandard'
 
 export default [
-  ...neostandard({
-    env: ['browser', 'node'],
-    ignores: [
-      'coverage/**',
-      'dist/**'
-    ]
-  }),
-
+  ...neostandard(),
   {
-    files: ['index.mjs'],
-    languageOptions: {
-      ecmaVersion: 2015
-    }
+    ignores: ['dist/**', 'coverage/**']
   },
-
   {
     rules: {
-      camelcase: 'off',
+      camelcase: 'off'
     }
+  },
+  {
+    files: ['lib/**', 'index.mjs'],
+    languageOptions: { ecmaVersion: 2015 }
   }
 ]
